@@ -154,8 +154,8 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center justify-center gap-3 mb-6 pt-2 md:pt-0"
           >
-            <GraduationCap className="w-10 h-10 md:w-12 md:h-12 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <GraduationCap className="w-10 h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" />
+            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               IS GPA Tracker
             </h1>
           </motion.div>
