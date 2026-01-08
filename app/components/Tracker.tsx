@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { GraduationCap, TrendingUp, ChevronDown, ChevronUp, Calculator, LogOut, User } from "lucide-react";
+import { GraduationCap, TrendingUp, ChevronDown, ChevronUp, Calculator, LogOut, User, RotateCcw } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GRADE_POINTS, Grade, GRADES } from "../utils/grades";
 import { SEMESTER_DATA, Semester } from "../data/semesters";
@@ -19,11 +19,30 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
   // State: Map of "subjectCode" -> Grade
   const [grades, setGrades] = useState<Record<string, Grade | "">>(initialGrades as Record<string, Grade | "">);
   const [isSaving, setIsSaving] = useState(false);
+  // Prevent overwriting local storage before load
+  const [isLoaded, setIsLoaded] = useState(!!user);
 
   const [expandedSemesters, setExpandedSemesters] = useState<Record<string, boolean>>({});
 
   const toggleSemester = (id: string) => {
     setExpandedSemesters(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleReset = () => {
+    if (confirm("Are you sure you want to reset all data? This action cannot be undone.")) {
+        const emptyState: Record<string, ""> = {};
+        SEMESTER_DATA.forEach(sem => sem.subjects.forEach(sub => {
+            emptyState[sub.code] = "";
+        }));
+        
+        setGrades(emptyState as Record<string, Grade | "">);
+        
+        if (user) {
+            setIsSaving(true);
+        } else {
+            localStorage.removeItem("guest_grades");
+        }
+    }
   };
 
   const handleGradeChange = (code: string, grade: Grade | "") => {
@@ -33,9 +52,6 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
     // Auto-save if user is logged in
     if (user) {
         setIsSaving(true);
-        // Debounce handled by simply firing. For better perf, use real debounce.
-        // Since server actions are async, we just fire and forget or track status.
-        // Ideally use useDebounce or a timeout.
     }
   };
 
@@ -43,7 +59,9 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
   useEffect(() => {
     if (!user) {
         // Local storage for guest
-        localStorage.setItem("guest_grades", JSON.stringify(grades));
+        if (isLoaded) {
+             localStorage.setItem("guest_grades", JSON.stringify(grades));
+        }
         return;
     }
 
@@ -55,7 +73,7 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
     }, 1000);
 
     return () => clearTimeout(timeout);
-  }, [grades, user, isSaving]);
+  }, [grades, user, isSaving, isLoaded]);
 
   // Load guest data on mount
   useEffect(() => {
@@ -64,6 +82,7 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
           if (stored) {
               setGrades(JSON.parse(stored));
           }
+          setIsLoaded(true);
       }
   }, [user]);
 
@@ -160,11 +179,19 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
             </h1>
           </motion.div>
           
-          <div className="flex items-center justify-center gap-2">
-             <div className="px-4 py-2 bg-white dark:bg-zinc-900 rounded-xl shadow-lg ring-1 ring-black/5 flex flex-col items-center min-w-[120px]">
-                <span className="text-xs text-gray-400 uppercase tracking-wider font-semibold">Cumulative GPA</span>
-                <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400">{results.cumulative.gpa.toFixed(2)}</span>
+          <div className="flex items-center justify-center gap-4">
+             <div className="px-5 py-3 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg ring-1 ring-black/5 flex flex-col items-center min-w-[140px]">
+                <span className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-0.5">Cumulative GPA</span>
+                <span className="text-3xl font-black text-indigo-600 dark:text-indigo-400 tracking-tight">{results.cumulative.gpa.toFixed(2)}</span>
              </div>
+
+             <button 
+                onClick={handleReset}
+                className="p-3 bg-white dark:bg-zinc-900 rounded-xl shadow-md ring-1 ring-black/5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all active:scale-95" 
+                title="Reset All Data"
+             >
+                <RotateCcw className="w-5 h-5" />
+             </button>
           </div>
           
           {user && isSaving && (
