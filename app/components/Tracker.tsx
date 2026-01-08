@@ -118,11 +118,21 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
 
       <main className="relative max-w-4xl mx-auto px-4 py-8 md:py-16">
         {/* Header */}
-        <header className="mb-12 text-center space-y-4 relative">
-          <div className="absolute top-0 right-0">
+        <header className="mb-8 md:mb-12 text-center space-y-4 flex flex-col items-center">
+          {/* Top Bar - Always stacked above title to prevent overlap */}
+          <div className="w-full flex items-center justify-end gap-3 mb-2 md:mb-4 z-10">
+             <Link 
+                href="/progress" 
+                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors text-sm font-medium"
+             >
+                <TrendingUp className="w-4 h-4 text-indigo-500" />
+                <span className="hidden xs:inline">View Progress</span>
+                <span className="inline xs:hidden">Progress</span>
+             </Link>
+
              {user ? (
                  <div className="flex items-center gap-3">
-                     <span className="text-sm font-medium text-gray-600 dark:text-gray-400 hidden sm:block">
+                     <span className="text-sm font-medium text-gray-600 dark:text-gray-400 hidden md:block">
                          Hi, {user.username}
                      </span>
                      <form action={logout}>
@@ -142,18 +152,14 @@ export default function Tracker({ initialGrades, user }: TrackerProps) {
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center justify-center p-4 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-xl rounded-2xl shadow-xl ring-1 ring-black/5 dark:ring-white/10 mb-4"
+            className="flex items-center justify-center gap-3 mb-6 pt-2 md:pt-0"
           >
-            <GraduationCap className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
+            <GraduationCap className="w-10 h-10 md:w-12 md:h-12 text-indigo-600 dark:text-indigo-400" />
+            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+              IS GPA Tracker
+            </h1>
           </motion.div>
-          <motion.h1
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400"
-          >
-            UCSC GPA Tracker
-          </motion.h1>
+          
           <div className="flex items-center justify-center gap-2">
              <div className="px-4 py-2 bg-white dark:bg-zinc-900 rounded-xl shadow-lg ring-1 ring-black/5 flex flex-col items-center min-w-[120px]">
                 <span className="text-xs text-gray-400 uppercase tracking-wider font-semibold">Cumulative GPA</span>
