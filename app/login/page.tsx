@@ -8,8 +8,7 @@ import { motion } from "framer-motion";
 
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
-  const [pending, setPending] = useState(false);
-  const [state, formAction] = useActionState(isLogin ? login : register, null);
+  const [state, formAction, isPending] = useActionState(isLogin ? login : register, null);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zinc-950 p-4 transition-colors">
@@ -45,8 +44,9 @@ export default function LoginPage() {
               name="username"
               type="text"
               required
-              className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800 border-transparent focus:bg-white dark:focus:bg-zinc-900 ring-1 ring-transparent focus:ring-indigo-500 transition-all font-medium"
+              className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800 border-transparent focus:bg-white dark:focus:bg-zinc-900 ring-1 ring-transparent focus:ring-indigo-500 transition-all font-medium disabled:opacity-50"
               placeholder="johndoe"
+              disabled={isPending}
             />
           </div>
           <div>
@@ -55,8 +55,9 @@ export default function LoginPage() {
               name="password"
               type="password"
               required
-              className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800 border-transparent focus:bg-white dark:focus:bg-zinc-900 ring-1 ring-transparent focus:ring-indigo-500 transition-all font-medium"
+              className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800 border-transparent focus:bg-white dark:focus:bg-zinc-900 ring-1 ring-transparent focus:ring-indigo-500 transition-all font-medium disabled:opacity-50"
               placeholder="••••••••"
+              disabled={isPending}
             />
           </div>
 
@@ -68,10 +69,20 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-transform active:scale-[0.98] shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2"
+            disabled={isPending}
+            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all active:scale-[0.98] shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
           >
-             {isLogin ? "Sign In" : "Sign Up"}
-             <ArrowRight className="w-4 h-4" />
+             {isPending ? (
+                 <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Processing...</span>
+                 </>
+             ) : (
+                 <>
+                    {isLogin ? "Sign In" : "Sign Up"}
+                    <ArrowRight className="w-4 h-4" />
+                 </>
+             )}
           </button>
         </form>
 
@@ -79,7 +90,8 @@ export default function LoginPage() {
            <button
             type="button"
             onClick={() => setIsLogin(!isLogin)}
-            className="text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            disabled={isPending}
+            className="text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors disabled:opacity-50"
            >
              {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
            </button>
@@ -88,7 +100,7 @@ export default function LoginPage() {
            
            <Link 
              href="/"
-             className="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+             className={`text-sm font-semibold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors ${isPending ? 'pointer-events-none opacity-50' : ''}`}
            >
              Continue as Guest
            </Link>
