@@ -54,4 +54,16 @@ export const SEMESTER_DATA: Semester[] = [
       { code: "IS 2207", title: "Electronics and Physical Computing", credits: 3 },
     ],
   },
+  {
+    id: "y2s2",
+    title: "Year 2 - Semester 2",
+    subjects: [
+      { code: "IS 2208", title: "Information Systems Management and Strategy", credits: 2 },
+      { code: "IS 2209", title: "Data Management and Governance", credits: 4 },
+      { code: "IS 2210", title: "Applied Data Science", credits: 3 },
+      { code: "IS 2211", title: "UI/UX Design", credits: 3 },
+      { code: "IS 2212", title: "Cloud Infrastructure and Applications", credits: 2 },
+      { code: "EN 2201", title: "Entrepreneurship", credits: 2, isNonGpa: true },
+    ],
+  },
 ];
